@@ -145,17 +145,19 @@ const EXERCISES = [
   {id:'roscaMartelo', day:3, name:'Rosca martelo', muscle:'Bíceps', pattern:'curl', sets:2},
   {id:'tricepsFrances', day:3, name:'Tríceps francês/testa', muscle:'Tríceps', pattern:'tricepExt', sets:2},
 
-  {id:'agachamento', day:4, name:'Agachamento smith/hack', muscle:'Pernas', pattern:'squat'},
-  {id:'stiff', day:4, name:'Stiff halteres', muscle:'Posterior de coxa', pattern:'hinge'},
+  {id:'legPressB', day:4, name:'Leg press 45° (substitui agachamento)', muscle:'Pernas', pattern:'legPress'},
+  {id:'hipThrust', day:4, name:'Elevação pélvica (hip thrust) apoiado', muscle:'Posterior de coxa/Glúteo', pattern:'hipThrust'},
   {id:'cadeiraFlexora2', day:4, name:'Cadeira flexora', muscle:'Posterior de coxa', pattern:'kneeFlex'},
   {id:'adutora', day:4, name:'Cadeira adutora', muscle:'Adutores', pattern:'hipAdd'},
   {id:'panturrilhaSentado', day:4, name:'Panturrilha sentado', muscle:'Panturrilha', pattern:'calf'},
 
   {id:'legPress2', day:5, name:'Leg press (carga moderada)', muscle:'Pernas', pattern:'legPress'},
   {id:'puxadaFrente2', day:5, name:'Puxada frente', muscle:'Costas', pattern:'pullVert'},
-  {id:'desenvolvimento2', day:5, name:'Desenvolvimento de ombro', muscle:'Ombro', pattern:'pressVert'},
+  {id:'desenvolvimento2', day:5, name:'Desenvolvimento de ombro (sentado, com encosto)', muscle:'Ombro', pattern:'pressVert'},
   {id:'prancha', day:5, name:'Prancha', muscle:'Core', pattern:'plank', isTime:true},
-  {id:'abdominalRemador', day:5, name:'Abdominal remador', muscle:'Core', pattern:'coreCrunch'},
+  {id:'pranchaLateral', day:5, name:'Prancha lateral', muscle:'Core', pattern:'plank', isTime:true, sets:2},
+  {id:'deadBug', day:5, name:'Dead bug', muscle:'Core', pattern:'coreCrunch', sets:2},
+  {id:'birdDog', day:5, name:'Bird dog', muscle:'Paravertebral/Core', pattern:'birdDog', sets:2},
 ];
 
 const DAY_NAMES = {1:'Superior A', 2:'Inferior A', 3:'Superior B', 4:'Inferior B', 5:'Full Body + Core'};
@@ -179,6 +181,8 @@ const ICONS = {
   calf:`<circle cx="50" cy="15" r="7"/><line x1="50" y1="22" x2="50" y2="55"/><line x1="50" y1="55" x2="50" y2="75"/><line x1="40" y1="88" x2="65" y2="88"/><line x1="50" y1="75" x2="50" y2="88"/><line x1="50" y1="65" x2="50" y2="50" marker-end="url(#arrow)"/>`,
   squat:`<circle cx="50" cy="15" r="7"/><line x1="50" y1="22" x2="50" y2="45"/><line x1="50" y1="45" x2="30" y2="65"/><line x1="30" y1="65" x2="30" y2="85"/><line x1="50" y1="45" x2="65" y2="65"/><line x1="65" y1="65" x2="65" y2="85"/><line x1="15" y1="55" x2="15" y2="35" marker-end="url(#arrow)"/>`,
   hinge:`<circle cx="35" cy="20" r="7"/><line x1="35" y1="27" x2="55" y2="50"/><line x1="55" y1="50" x2="55" y2="85"/><line x1="35" y1="27" x2="20" y2="55" marker-end="url(#arrow)"/>`,
+  hipThrust:`<rect x="10" y="78" width="30" height="8" rx="2"/><circle cx="30" cy="35" r="7"/><line x1="30" y1="42" x2="55" y2="70"/><line x1="55" y1="70" x2="80" y2="55"/><line x1="55" y1="70" x2="55" y2="88"/><line x1="55" y1="70" x2="55" y2="50" marker-end="url(#arrow)"/>`,
+  birdDog:`<circle cx="25" cy="45" r="7"/><line x1="25" y1="52" x2="60" y2="60"/><line x1="35" y1="60" x2="35" y2="85"/><line x1="55" y1="60" x2="55" y2="85"/><line x1="60" y1="60" x2="85" y2="45" marker-end="url(#arrow)"/><line x1="60" y1="60" x2="60" y2="85" marker-end="url(#arrow)"/>`,
   plank:`<circle cx="20" cy="55" r="7"/><line x1="27" y1="55" x2="75" y2="45"/><line x1="27" y1="60" x2="27" y2="85"/><line x1="75" y1="45" x2="80" y2="85"/><line x1="45" y1="45" x2="45" y2="65"/>`,
   coreCrunch:`<circle cx="30" cy="65" r="7"/><line x1="35" y1="60" x2="60" y2="45"/><line x1="60" y1="45" x2="80" y2="60"/><line x1="35" y1="70" x2="80" y2="80"/><line x1="60" y1="45" x2="60" y2="25" marker-end="url(#arrow)"/>`,
 };
@@ -296,7 +300,10 @@ function render(){
     </div>
     <div class="note">
       <b>Como funciona a progressão:</b> o ciclo se repete a cada 4 semanas. Semana 1 (Base) e 4 (Deload) usam cargas mais leves para 15 reps; semana 2 sobe ~5-10% para 12 reps; semana 3 sobe mais um pouco para 10 reps. Regra prática: se sobrarem 2+ reps na última série, aumente a carga na próxima vez que fizer esse exercício.
-    </div>`;
+    </div>
+    ${(day === 4 || day === 5) ? `<div class="note" style="border-color:var(--accent); margin-top:10px;">
+      <b>Ajuste pela coluna:</b> agachamento, stiff e abdominal remador foram substituídos por versões com apoio nas costas (leg press, elevação pélvica, prancha/dead bug), por causa da compressão discal e retrolistese identificadas nos exames. O Bird dog foi incluído para reativar a musculatura paravertebral (que o exame mostrou com infiltração de gordura — sinal de atrofia por pouco uso). Pare o exercício na hora se sentir dor irradiando pra perna, formigamento ou fraqueza, e confirme esses ajustes com seu ortopedista/fisioterapeuta.
+    </div>` : ''}`;
 
   document.getElementById('main').innerHTML = html;
 }

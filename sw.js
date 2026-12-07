@@ -1,4 +1,4 @@
-const CACHE_NAME = 'treino-leandro-v1';
+const CACHE_NAME = 'treino-leandro-v2';
 const ASSETS = [
   './index.html',
   './manifest.json',
